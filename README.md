@@ -1,9 +1,20 @@
 # k-column-parquet
 
-**规划中 · Planned** · K0722 · P1 · [MIT](LICENSE)
+K 语言的列式文件读写库。**实验性实现** · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的列式文件读写库，属于「数据与存储 / 列式分析」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+读取单列 required INT32 的首个未压缩 PLAIN V1 数据页，支持 PyArrow 18 无统计信息的页头布局。需调用方确认列类型、压缩配置。不解析完整 Thrift 文件元数据。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/column.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 使用
 
-This is a proposed K library. No runtime or release is available yet.
+```k
+import column_parquet from "kense-labs/k-column-parquet@main";
+```
+
+[实际接口](column_parquet.k) · [端到端调用示例](tests/e2e.k) · [有限域验证与反例](verification/README.md)
+
+```sh
+k run tests/e2e.k
+k run verification/model.k
+```
+
+验证域为合成紧凑协议页头 1 到 16 行和相应截断，另以 PyArrow 18.1.0 固定文件进行端到端检查。 [原始设计](DESIGN.md)、[接口提案](API.md)与[验收规划](ACCEPTANCE.md)用于追踪后续工作，未覆盖的能力不计为已实现。
